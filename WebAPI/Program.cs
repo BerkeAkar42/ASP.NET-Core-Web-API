@@ -51,6 +51,7 @@ namespace WebAPI
             builder.Services.AddAutoMapper(typeof(Program)); //AutoMapper servis kaydý.
             builder.Services.ConfigureActionFilters();
             builder.Services.ConfigureCors(); //Polisy serivisi tanýmalasý
+            builder.Services.ConfigureDataShaper(); //Veri þekillendirme servis kaydý.
 
             var app = builder.Build();
 

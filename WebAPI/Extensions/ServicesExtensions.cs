@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Entities.DataTransferObjects;
+using Microsoft.EntityFrameworkCore;
 using Presentation.ActionFilters;
 using Repositories.Contracts;
 using Repositories.EFCore;
@@ -41,11 +42,11 @@ namespace WebAPI.Extensions
 
 
         //API'mıza kimlerin istek atabilecekleri hakkında polisies (kurallar / politikalar) yazıyoruz
-        public static void ConfigureCors(this IServiceCollection services) 
+        public static void ConfigureCors(this IServiceCollection services)
         {
             services.AddCors(options =>
             {
-                options.AddPolicy("CorsPolisy", builder => 
+                options.AddPolicy("CorsPolisy", builder =>
                     builder
                     //.WithOrigins("https://app.berkeakar.tr") --> bu satır hangi adresten gelen istekleri kabul edeceğini söyler.
                     .AllowAnyOrigin() //Bütün kökenlere izin ver
@@ -54,6 +55,11 @@ namespace WebAPI.Extensions
                     .WithExposedHeaders("X-Pagination")
                 );
             });
+        }
+
+        public static void ConfigureDataShaper(this IServiceCollection services)
+        {
+            services.AddScoped<IDataShaper<BookDto>, DataShaper<BookDto>>();
         }
 
     }

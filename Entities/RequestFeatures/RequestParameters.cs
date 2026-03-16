@@ -25,5 +25,6 @@ namespace Entities.RequestFeatures
         }
 
         public string? OrderBy { get; set; } //Sorting işlemi için property
+        public string? Fields { get; set; } //Data Shaping işlemi için property
     }
 }
